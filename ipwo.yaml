@@ -1,0 +1,24 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+proxies:
+  - name: "US-LA-ipwo"
+    type: http
+    server: 128.242.112.233
+    port: 3000
+    username: xxmfsb737
+    password: bLI9u8Thi
+    skip-cert-verify: true
+
+proxy-groups:
+  - name: "PROXY"
+    type: select
+    proxies:
+      - US-LA-ipwo
+      - DIRECT
+
+rules:
+  - MATCH,PROXY
